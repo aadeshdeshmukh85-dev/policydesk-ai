@@ -2,7 +2,7 @@
 
 ## Scope
 
-ClearGate is a single-process, single-organization training application with four synthetic identities. It demonstrates authorization before retrieval, constrained model output, a separate action service, telemetry and repeatable checks. A local administrator who controls the files or database is trusted.
+PolicyDesk AI is a single-process, single-organization training application with four synthetic identities. It demonstrates authorization before retrieval, constrained model output, a separate action service, telemetry and repeatable checks. A local administrator who controls the files or database is trusted.
 
 ```mermaid
 flowchart TD
@@ -44,7 +44,7 @@ The optional local embedding service processes the full approved corpus at index
 
 During startup, each Markdown section or PDF page fragment becomes a passage with a stable document ID, section number, policy version and permitted roles. Heading terms carry additional weight. The local vector uses term frequency and inverse document frequency. Cosine similarity, token coverage and heading overlap rank eligible matches. Very weak matches are discarded. The top three eligible matches may reach the model. The returned citation must refer to one of those passages.
 
-The optional PostgreSQL path stores vectors, revision ID, passage IDs and permissions in a dedicated `cleargate_chunks` table. It performs a role-filtered cosine search. The final passage text always comes from the local approved files. Rebuilding the table is transactional. The SQLite database continues to own sessions, approvals and audit data.
+The optional PostgreSQL path stores vectors, revision ID, passage IDs and permissions in a dedicated `policydesk_chunks` table. It performs a role-filtered cosine search. The final passage text always comes from the local approved files. Rebuilding the table is transactional. The SQLite database continues to own sessions, approvals and audit data.
 
 ## Add a policy
 
@@ -89,7 +89,7 @@ The action service rejects changes to amount, category and owner. Approval and r
 
 ## HTTP API
 
-Use the same origin as the client. All writes require `Content-Type: application/json` and `X-ClearGate: 1`. An optional `X-Workspace-Actor` cross-check protects a stale browser tab from using a newly switched account. It cannot grant permissions. Authentication relies on the signed cookie and active server session.
+Use the same origin as the client. All writes require `Content-Type: application/json` and `X-PolicyDesk: 1`. An optional `X-Workspace-Actor` cross-check protects a stale browser tab from using a newly switched account. It cannot grant permissions. Authentication relies on the signed cookie and active server session.
 
 | Method and path | Access and payload |
 | --- | --- |
@@ -110,4 +110,3 @@ Use the same origin as the client. All writes require `Content-Type: application
 An enterprise release would require an identity provider with verified per-user identities, managed secrets, least-privilege database identities, TLS, distributed limits, managed policy changes and immediate revocation, monitored data retention, isolated file processing, an authorized incident workflow and representative evaluation. The training project deliberately avoids live financial or infrastructure changes.
 
 Further reading includes the [OWASP RAG Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) and [OWASP guidance on excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/).
-

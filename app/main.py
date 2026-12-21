@@ -64,8 +64,8 @@ def create_app(cfg=None):
         telemetry.close()
 
     app = FastAPI(
-        title="ClearGate",
-        version="1.0.0",
+        title="PolicyDesk AI",
+        version="1.1.0",
         docs_url=None,
         redoc_url=None,
         openapi_url=None,
@@ -80,7 +80,7 @@ def create_app(cfg=None):
         if request.method not in {"GET", "HEAD"}:
             # Non-simple header, exact Origin when supplied, and no CORS preflights.
             origin = request.headers.get("origin")
-            if request.headers.get("x-cleargate") != "1" or (
+            if request.headers.get("x-policydesk") != "1" or (
                 origin and origin != str(request.base_url).rstrip("/")
             ):
                 return JSONResponse({"detail": "Use the same-origin workspace."}, 403)

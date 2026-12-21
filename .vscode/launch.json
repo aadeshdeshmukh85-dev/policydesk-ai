@@ -1,7 +1,7 @@
 {
   "version": "0.2.0",
   "configurations": [
-    {"name":"ClearGate | Run web app","type":"debugpy","request":"launch","program":"${workspaceFolder}/run.py","console":"integratedTerminal","subProcess":true,"justMyCode":true},
-    {"name":"ClearGate | Test project","type":"debugpy","request":"launch","program":"${workspaceFolder}/run.py","args":["--test"],"console":"integratedTerminal","subProcess":true}
+    {"name":"PolicyDesk AI | Run web app","type":"debugpy","request":"launch","program":"${workspaceFolder}/run.py","console":"integratedTerminal","subProcess":true,"justMyCode":true},
+    {"name":"PolicyDesk AI | Test project","type":"debugpy","request":"launch","program":"${workspaceFolder}/run.py","args":["--test"],"console":"integratedTerminal","subProcess":true}
   ]
 }

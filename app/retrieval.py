@@ -58,7 +58,7 @@ def parts(path: Path):
         for number, page in enumerate(doc.pages, 1):
             text = normalize(page.extract_text() or "")
             if not text:
-                raise ValueError("Empty page. Run OCR outside ClearGate first.")
+                raise ValueError("Empty page. Run OCR outside PolicyDesk AI first.")
             while text:
                 end = len(text) if len(text) <= 1100 else max(1, text.rfind(" ", 0, 1100))
                 if end < 2:
@@ -248,15 +248,15 @@ class PostgresVectors:
         self.revision = revision
         with self.connect() as con:
             con.execute("CREATE EXTENSION IF NOT EXISTS vector")
-            con.execute("""CREATE TABLE IF NOT EXISTS cleargate_chunks(
+            con.execute("""CREATE TABLE IF NOT EXISTS policydesk_chunks(
                 revision text, passage text, roles text[] NOT NULL, embedding vector NOT NULL,
                 PRIMARY KEY(revision,passage))""")
             # Dedicated single-workspace table. Drop derived data for removed policies.
-            con.execute("LOCK TABLE cleargate_chunks IN SHARE ROW EXCLUSIVE MODE")
-            con.execute("DELETE FROM cleargate_chunks")
+            con.execute("LOCK TABLE policydesk_chunks IN SHARE ROW EXCLUSIVE MODE")
+            con.execute("DELETE FROM policydesk_chunks")
             with con.cursor() as cur:
                 cur.executemany(
-                    "INSERT INTO cleargate_chunks VALUES (%s,%s,%s,%s::vector)",
+                    "INSERT INTO policydesk_chunks VALUES (%s,%s,%s,%s::vector)",
                     [
                         (revision, p.id, list(p.roles), json.dumps(v))
                         for p, v in zip(docs, vectors, strict=True)
@@ -268,7 +268,7 @@ class PostgresVectors:
             return {}
         with self.connect() as con:
             rows = con.execute(
-                """SELECT passage,1-(embedding <=> %s::vector) AS score FROM cleargate_chunks
+                """SELECT passage,1-(embedding <=> %s::vector) AS score FROM policydesk_chunks
                     WHERE revision=%s AND %s=ANY(roles) ORDER BY score DESC""",
                 (json.dumps(q), self.revision, role),
             ).fetchall()

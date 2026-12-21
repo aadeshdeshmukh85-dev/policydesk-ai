@@ -12,7 +12,7 @@ def application(tmp_path):
 
 @pytest.fixture
 def client(application):
-    with TestClient(application, headers={"X-ClearGate": "1"}) as browser:
+    with TestClient(application, headers={"X-PolicyDesk": "1"}) as browser:
         yield browser
 
 

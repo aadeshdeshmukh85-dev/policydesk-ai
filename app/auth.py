@@ -64,7 +64,7 @@ class Sessions:
         sid = identifier()
         payload = {
             "sub": uid,
-            "iss": "cleargate",
+            "iss": "policydesk",
             "aud": "workbench",
             "iat": issued,
             "exp": issued + self.cfg.ttl,
@@ -88,7 +88,7 @@ class Sessions:
                 token,
                 self.cfg.session_key,
                 algorithms=["HS256"],
-                issuer="cleargate",
+                issuer="policydesk",
                 audience="workbench",
                 options={"require": ["iss", "aud", "iat", "sub", "jti", "exp"]},
             )

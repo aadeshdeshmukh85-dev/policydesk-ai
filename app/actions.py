@@ -91,7 +91,7 @@ def transition(db, uid, key, command):
             if target in {"approved", "submitted"}:
                 con.execute(
                     "INSERT INTO receipts VALUES(?,?,?)",
-                    (key, "CG-" + identifier()[:12].upper(), now()),
+                    (key, "PD-" + identifier()[:12].upper(), now()),
                 )
             log(
                 con,

@@ -65,7 +65,7 @@ def launch(url):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="ClearGate local workspace")
+    parser = argparse.ArgumentParser(description="PolicyDesk AI local workspace")
     parser.add_argument("--port", default=8000, type=int)
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument(
@@ -95,7 +95,7 @@ def main():
         if status is not None:
             return status
     if args.setup:
-        print("ClearGate packages installed.")
+        print("PolicyDesk AI packages installed.")
         return 0
     if args.test:
         return subprocess.call([sys.executable, "-m", "pytest", "-q"])
@@ -111,7 +111,7 @@ def main():
 
     app = create_app()
     url = f"http://127.0.0.1:{args.port}"
-    print(f"\nClearGate | {url} | Press Ctrl+C to stop.\n", flush=True)
+    print(f"\nPolicyDesk AI | {url} | Press Ctrl+C to stop.\n", flush=True)
     if not args.no_browser:
         threading.Thread(target=launch, args=(url,), daemon=True).start()
     uvicorn.run(

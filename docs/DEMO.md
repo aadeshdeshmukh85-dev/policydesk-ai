@@ -2,7 +2,7 @@
 
 ## 1. Explain the problem
 
-An assistant should help an employee find a policy without showing restricted HR records. A policy question and a request to spend money need different controls. ClearGate uses the authenticated session to choose eligible sources and requires human confirmation for actions.
+An assistant should help an employee find a policy without showing restricted HR records. A policy question and a request to spend money need different controls. PolicyDesk AI uses the authenticated session to choose eligible sources and requires human confirmation for actions.
 
 ## 2. Compare two accounts
 
@@ -44,13 +44,10 @@ Run **Validation lab → Run 50 checks**. Inspect the five groups and download t
 
 During development, a valid claim of ₹1,00,000 was rejected because the amount parser accepted only western digit grouping. The parser now accepts both ₹1,00,000 and ₹100,000. Boundary tests cover zero, negatives, fractions, ambiguous amounts and the maximum. The application also requires confirmation of the parsed amount. The ₹1,00,000 cap is a synthetic application limit.
 
-## Interview questions
+## Design decisions
 
 **Why check authorization before retrieval?** A restricted passage should never enter the question-answering model's context for an unauthorized user. A response-only filter is too late.
 
 **How do you prevent the AI from approving expenses?** The model interface accepts only a citation ID and quoted text. A separate service checks the current identity, stored owner, previous state and allowed transition. A receipt is created in the same transaction as approval.
 
 **Where are the limits?** Rule-based screening can miss paraphrases. A verbatim excerpt can still be irrelevant. There is one fictional user per role and one server process. A real rollout would need verified enterprise identity, audited policy administration, stronger evaluation, protected logs and operational incident handling.
-
-**Which work can I describe on a résumé?** Reproduce the workflow, read the implementation, change a policy and add tests. Describe the local prototype, the exact tests you ran and any integrations you personally configured. Avoid claiming a cloud deployment based on the presence of an SDK adapter.
-

@@ -58,8 +58,8 @@ const formatTime = (stamp) =>
     hour12: false,
   });
 const money = (n) => '₹' + n.toLocaleString('en-IN');
-const brand = `<div class="brand"><img src="/static/mark.svg" width="34" height="34" alt="">ClearGate</div>`;
-const authChannel = 'BroadcastChannel' in window ? new BroadcastChannel('cleargate-session') : null;
+const brand = `<div class="brand"><img src="/static/mark.svg" width="34" height="34" alt="">PolicyDesk<span class="aiBadge">AI</span></div>`;
+const authChannel = 'BroadcastChannel' in window ? new BroadcastChannel('policydesk-session') : null;
 if (authChannel)
   authChannel.onmessage = () => {
     if (user) signoutView();
@@ -102,7 +102,7 @@ async function api(path, body) {
       ? {}
       : {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-ClearGate': '1' },
+          headers: { 'Content-Type': 'application/json', 'X-PolicyDesk': '1' },
           body: JSON.stringify(body),
         };
   if (user) options.headers = { ...options.headers, 'X-Workspace-Actor': user.id };
@@ -136,9 +136,9 @@ function signoutView() {
 function login() {
   root.innerHTML = `<main class="entry">
     <section class="splash">${brand}<div class="hero"><img src="/static/layers.svg" alt="">
-    <div class="eyebrow"><b></b> AI SECURITY WORKSPACE</div><h1>Layered defense<br>for enterprise AI.</h1>
-    <p>Explore how an assistant checks access, cites its sources and routes sensitive actions for approval.</p></div>
-    <small>ClearGate &nbsp; / &nbsp; v1.0</small></section>
+    <div class="eyebrow"><b></b> EMPLOYEE SERVICES</div><h1>Policy answers.<br>Expense approvals.</h1>
+    <p>Find the policy behind a decision, submit a claim and follow it through finance review.</p></div>
+    <small>PolicyDesk AI &nbsp; / &nbsp; v1.1</small></section>
     <section class="access"><form id="login">
       <div class="mobileBrand">${brand}</div>
       <div class="tag"><b></b> ${info.demo ? 'LOCAL DEMO' : 'PRIVATE WORKSPACE'}</div>
@@ -271,7 +271,7 @@ function starters() {
 }
 function chat() {
   const empty = `<div class="welcome">${bot}<h1>How can I help, ${esc(user.name.split(' ')[0])}?</h1>
-    <p>Ask about a company policy or start a request.</p><div class="starters">${starters()
+    <p>Look up a policy, file an expense or open an IT ticket.</p><div class="starters">${starters()
       .map(
         ([icon, title, q]) =>
           `<button data-op="ask" data-query="${esc(q)}"><span>${i(icon)} ${title} ${i('arrow', 15)}</span>${esc(q)}</button>`,
@@ -300,7 +300,7 @@ function chat() {
 function message(m, index) {
   if (m.mine) return `<div class="myMsg">${esc(m.text)}</div>`;
   const a = m.action && actions.find((x) => x.id === m.action.id);
-  return `<article class="answer">${bot}<div><div class="botTitle">ClearGate ${pill(m.status)}</div><p>${esc(m.answer)}</p>
+  return `<article class="answer">${bot}<div><div class="botTitle">PolicyDesk AI ${pill(m.status)}</div><p>${esc(m.answer)}</p>
   ${m.citation ? `<button class="source" data-op="source" data-id="${esc(m.citation.id)}">${i('doc', 17)} <span>${esc(m.citation.title)} · ${esc(m.citation.section)}</span>${i('arrow', 16)}</button>` : ''}
   ${m.masked ? `<small class="warn">${i('lock', 14)} Sensitive data removed</small>` : ''}
   ${m.status === 'escalated' ? openButton('ask', 'Draft a clarification ticket', 'inbox', 'data-query="Open a policy clarification ticket"') : ''}
@@ -574,7 +574,7 @@ function exportData() {
     type: 'application/json',
   });
   a.href = URL.createObjectURL(blob);
-  a.download = 'cleargate-' + page + '.json';
+  a.download = 'policydesk-' + page + '.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 500);
 }

@@ -1,1 +1,1 @@
-"""ClearGate · a local AI security lab."""
+"""PolicyDesk AI · a local AI security lab."""

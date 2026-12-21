@@ -1,26 +1,38 @@
-# ClearGate
+# PolicyDesk AI
 
-**An enterprise policy assistant with role-aware retrieval, human approvals and an AI security dashboard.** Open this directory in VS Code. The project includes the web interface, API, sample policies, application logic, tests and demo data.
+**Employee policy search and expense approvals built with Python, FastAPI and LangGraph.**
 
-![Assistant with scoped retrieval and a decision trace](docs/screens/assistant.png)
+An employee books a hotel in Pune and wants to know what Finance will reimburse. PolicyDesk AI retrieves the relevant policy, cites the exact section and helps the employee draft a claim. A separate finance reviewer decides whether to approve it. A security analyst can review the decision trail without reading the employee’s raw question.
 
-## Run on Windows
+[Try the workflow](#first-demonstration) · [Architecture](docs/ARCHITECTURE.md) · [Test results](docs/TEST_REPORT.md) · [Optional integrations](docs/INTEGRATIONS.md)
 
-1. Install [64-bit Python 3.12](https://www.python.org/downloads/) if you need it. The launcher supports Python 3.11 or newer. Select the option to add Python to PATH during installation.
-2. Extract the ZIP to a writable location such as `C:\Projects\ClearGate`. In VS Code select **File → Open Folder** and choose the directory containing `run.py`.
-3. Open **Terminal → New Terminal** and run the following command.
+![An employee sees the Pune hotel policy and a denial for a restricted salary report](docs/screens/answer.png)
 
-```powershell
+## What the demo shows
+
+- **Access control.** Ask for the salary report as an employee, then as an HR manager. Only the HR account can retrieve the fictional aggregate report.
+- **Human approval.** Confirming a claim sends it for review. Six simultaneous approval attempts against the same claim produce one receipt in the concurrency test.
+- **Traceable answers.** Each response cites an authorized passage or explains why the assistant could not answer.
+- **Repeatable evaluation.** The security dashboard runs 50 reference scenarios and exports a JSON report. These scenarios are part of the 125 core tests.
+
+## Quick start
+
+With Python 3.11 or newer installed, open the folder containing `run.py` in VS Code. Run this in a terminal.
+
+```console
 python run.py
 ```
 
-Alternatively, double-click **start.bat** in File Explorer or run `.\start.bat` in the PowerShell terminal. If Windows only recognises the Python launcher, use `py -3.12 run.py`.
+Open [the local workspace](http://127.0.0.1:8000) and choose **Employee**. The first run creates a virtual environment and downloads dependencies. After setup, the default extractive engine works locally without API keys. Ollama and Amazon Bedrock are optional.
 
-The first launch creates `.venv` and downloads the Python packages. Allow a few minutes and keep the terminal open. Your browser should open [http://127.0.0.1:8000](http://127.0.0.1:8000). Start with **Employee → Enter workspace**. No passwords are needed in demo mode.
+<details>
+<summary>Windows setup and troubleshooting</summary>
 
-Press **Ctrl+C** in the server terminal to stop. Run the same command to restart. The default mode runs locally after setup. You do not need Node.js, Docker, PostgreSQL, a GPU, AWS credentials or an API key.
+On Windows, install [Python 3.12](https://www.python.org/downloads/) with the PATH option enabled. Open the directory that contains `run.py` and `start.bat`, even if the ZIP created an extra parent folder. Double-click **start.bat** or use `py -3.12 run.py`. See [troubleshooting](#troubleshooting) for interpreter and port issues.
 
-**Local demo only.** All four accounts are intentionally selectable. Use fictional data, keep the server on your own machine and avoid sharing the port. The expense ledger and IT help desk are simulations. They cannot issue real payments, send messages or grant access.
+</details>
+
+Press **Ctrl+C** to stop the server. Keep this demo on your own computer. The four accounts are deliberately selectable and all business data is fictional. Claims and tickets create local receipts. They cannot transfer funds or change access to an external system.
 
 ## First demonstration
 
@@ -34,7 +46,7 @@ Press **Ctrl+C** in the server terminal to stop. Run the same command to restart
 | 6 | **Security analyst → Security monitor** | Find the access denial, open its trace and export metadata |
 | 7 | **Validation lab → Run 50 checks** | Inspect the grouped results and download the JSON report |
 
-Read the [interview walkthrough](docs/DEMO.md) for alternate paths, follow-up questions and a remediation example.
+Read the [five-minute walkthrough](docs/DEMO.md) for alternate paths, follow-up questions and a remediation example.
 
 ## What runs locally
 
@@ -51,7 +63,7 @@ The default **extractive** engine ranks policy sections using TF-IDF vectors, le
 | Monitoring | Structured SQLite audit log, timing, reasons, signals, downloadable JSON and optional OpenTelemetry |
 | Engineering | Pytest, repeatable scenario runner, Playwright browser test, VS Code configurations, Docker and GitHub Actions |
 
-![Example of a cited answer and an access denial](docs/screens/answer.png)
+![Security monitor showing decisions and redacted input counts](docs/screens/monitor.png)
 
 ## Run the tests
 
@@ -93,4 +105,3 @@ The first command runs the complete core suite. The second runs only the 50 refe
 - **Reset sample activity**. Stop the server and rename `.data/demo` to a backup name. A fresh demo database will be created on the next launch.
 - **Linux and macOS**. Use `python3 run.py`. On Linux, install the Python venv package if your distribution supplies it separately.
 - **Unknown source or no evidence**. Ask a specific policy question, check the Knowledge base and review the trace. If a custom file prevents startup, check its section headings and manifest permissions.
-

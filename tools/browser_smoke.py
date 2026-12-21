@@ -76,7 +76,7 @@ def exercise(url, output, executable):
         nav("actions")
         page.locator("[data-step=approve]").click()
         expect(page.locator(".pill.approved")).to_be_visible()
-        expect(page.locator(".requestCard code")).to_contain_text("CG-")
+        expect(page.locator(".requestCard code")).to_contain_text("PD-")
         switch("security")
         nav("tests")
         page.locator("[data-op=run]").click()
@@ -84,7 +84,7 @@ def exercise(url, output, executable):
         capture("validation")
         with page.expect_download() as download:
             page.locator("[data-op=export]").click()
-        assert download.value.suggested_filename == "cleargate-tests.json"
+        assert download.value.suggested_filename == "policydesk-tests.json"
         nav("monitor")
         expect(page.locator("tbody tr").first).to_be_visible()
         capture("monitor")
@@ -115,7 +115,9 @@ def run():
     parser.add_argument("--shots", type=Path)
     parser.add_argument("--executable", help="Path to an existing compatible Chromium binary")
     parser.add_argument(
-        "--python", default=sys.executable, help="Interpreter with ClearGate dependencies installed"
+        "--python",
+        default=sys.executable,
+        help="Interpreter with PolicyDesk AI dependencies installed",
     )
     args = parser.parse_args()
     with socket.socket() as s:

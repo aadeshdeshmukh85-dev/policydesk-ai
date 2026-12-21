@@ -1,6 +1,6 @@
 # Verification report
 
-**ClearGate 1.0 · 21 December 2026**
+**PolicyDesk AI 1.1 · 21 December 2026**
 
 This report records runs on Linux with Python 3.12.16. The project includes a Windows launcher, VS Code configurations and a Windows/Linux CI matrix. Windows execution, the hosted CI jobs and the Docker images were not run here.
 
@@ -49,4 +49,3 @@ See [Optional integrations](INTEGRATIONS.md) for the additional SDK packages and
 - The approval workflow creates local receipts. No funds, IT permissions or real employee records were changed.
 
 A passing suite demonstrates the listed behaviours on the supplied corpus. It does not measure all possible model failures, real-world attack resistance, production readiness or an accuracy percentage.
-

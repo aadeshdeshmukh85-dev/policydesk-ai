@@ -12,7 +12,7 @@ if exist ".venv\Scripts\python.exe" (
   )
 )
 if errorlevel 1 (
-  echo ClearGate could not start. Check the message above and README.md.
+  echo PolicyDesk AI could not start. Check the message above and README.md.
   pause
   exit /b 1
 )

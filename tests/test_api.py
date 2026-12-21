@@ -64,7 +64,7 @@ def test_private_accounts(tmp_path):
     with pytest.raises(ValueError):
         Settings(tmp_path, demo=False)
     cfg = Settings(tmp_path, demo=False, passwords={r: "unique-for-test-" + r for r in ROLES})
-    with TestClient(create_app(cfg), headers={"X-ClearGate": "1"}) as c:
+    with TestClient(create_app(cfg), headers={"X-PolicyDesk": "1"}) as c:
         assert c.get("/api/info").json()["accounts"] == []
         assert c.post("/api/login", json={"account": "hr", "password": "demo"}).status_code == 401
         assert (
@@ -75,7 +75,7 @@ def test_private_accounts(tmp_path):
 
 def test_expired_jwt(tmp_path):
     cfg = replace(Settings(tmp_path), ttl=-5)
-    with TestClient(create_app(cfg), headers={"X-ClearGate": "1"}) as c:
+    with TestClient(create_app(cfg), headers={"X-PolicyDesk": "1"}) as c:
         res = c.post("/api/login", json={"account": "hr", "password": "demo"})
         assert not c.app.state.sessions.decode(res.headers["set-cookie"].split("=")[1].split(";")[0])
 
@@ -83,7 +83,7 @@ def test_expired_jwt(tmp_path):
 def test_origin_and_body_guards(client, sign_in):
     sign_in()
     payload = {"message": "annual leave"}
-    for h in [{"origin": "https://other.invalid"}, {"X-ClearGate": "0"}]:
+    for h in [{"origin": "https://other.invalid"}, {"X-PolicyDesk": "0"}]:
         assert client.post("/api/ask", json=payload, headers=h).status_code == 403
     assert client.post("/api/ask", content="plain").status_code == 415
     assert client.post("/api/ask", json={"message": "a" * 9000}).status_code == 413
@@ -142,7 +142,7 @@ def test_draft_confirm_approve_and_replay(client, sign_in):
     sign_in("finance")
     assert client.get("/api/actions").json()[0]["amount"] == 5000
     outcome = decide(client, key, "approve").json()
-    assert outcome["state"] == "approved" and outcome["receipt"].startswith("CG-")
+    assert outcome["state"] == "approved" and outcome["receipt"].startswith("PD-")
     assert decide(client, key, "approve").status_code == 409
     assert decide(client, key, "reject").status_code == 409
     sign_in()

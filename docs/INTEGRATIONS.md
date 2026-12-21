@@ -35,13 +35,13 @@ The adapter uses the AWS SDK Converse operation. Guardrail intervention stops th
 
 ## PostgreSQL and pgvector
 
-Use a dedicated empty development database with the vector extension installed or available. The configured account needs access to create and populate the lab table. A startup rebuild replaces the contents of `cleargate_chunks`. Store no other data in that table. Run one workspace per database.
+Use a dedicated empty development database with the vector extension installed or available. The configured account needs access to create and populate the lab table. A startup rebuild replaces the contents of `policydesk_chunks`. Store no other data in that table. Run one workspace per database.
 
 ```powershell
 python run.py --extras --setup
 ```
 
-Supply `CG_POSTGRES` with a psycopg connection string, for example `host=127.0.0.1 port=5432 dbname=cleargate user=cleargate`. Supply credentials through PostgreSQL's normal local configuration. Restart the server. The sidebar shows **pgvector** when this index is active.
+Supply `CG_POSTGRES` with a psycopg connection string, for example `host=127.0.0.1 port=5432 dbname=policydesk user=policydesk`. Supply credentials through PostgreSQL's normal local configuration. Restart the server. The sidebar shows **pgvector** when this index is active.
 
 For a disposable integration database, set `CG_TEST_PG` separately in the shell before running `.\.venv\Scripts\python.exe -m pytest -q integration`. The test rebuilds that database's lab table. Without it, the PostgreSQL test is skipped. The other two checks use an SDK stub and a local telemetry receiver.
 
@@ -70,4 +70,3 @@ docker compose -f compose.yaml -f compose.pg.yaml down
 ```
 
 The default Compose file publishes only the loopback port and keeps the database in a volume. The project `.env` is excluded from the image. Compose uses `CG_DB_PASSWORD` for interpolation in the PostgreSQL override. Other optional settings are for the Python launcher and are not automatically forwarded into containers. Use the native launcher for local Ollama.
-

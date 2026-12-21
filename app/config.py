@@ -16,7 +16,7 @@ PEOPLE = {
     "security": ("Dev Rao", "Security analyst"),
 }
 # Deliberately public personas for the loopback sandbox only.
-DEMO_PASSWORD = "ClearGate-demo-only"
+DEMO_PASSWORD = "PolicyDesk-demo-only"
 
 
 @dataclass(frozen=True)

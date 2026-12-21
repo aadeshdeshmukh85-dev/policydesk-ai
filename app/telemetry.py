@@ -10,11 +10,11 @@ class Telemetry:
             from opentelemetry.sdk.trace import TracerProvider
             from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
-            self.provider = TracerProvider(resource=Resource.create({"service.name": "cleargate"}))
+            self.provider = TracerProvider(resource=Resource.create({"service.name": "policydesk"}))
             self.provider.add_span_processor(
                 BatchSpanProcessor(OTLPSpanExporter(endpoint=endpoint, timeout=3))
             )
-            self.tracer = self.provider.get_tracer("cleargate.workflow")
+            self.tracer = self.provider.get_tracer("policydesk.workflow")
 
     def record(self, trace, decision, steps):
         if self.provider:
