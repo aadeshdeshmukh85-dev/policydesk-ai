@@ -1,0 +1,12 @@
+*
+!app/
+!app/**
+!policies/
+!policies/**
+!requirements.txt
+!requirements-extras.txt
+**/__pycache__/
+**/*.pyc
+**/.env
+**/*.sqlite*
+

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="0" y1=".2" x2="1" y2=".55">
+      <stop stop-color="#0c434b"/><stop offset=".48" stop-color="#1c6269"/><stop offset="1" stop-color="#0b353e"/>
+    </linearGradient>
+    <linearGradient id="side"><stop stop-color="#278b87"/><stop offset=".5" stop-color="#12605e"/><stop offset=".5" stop-color="#16343d"/><stop offset="1" stop-color="#268481"/></linearGradient>
+    <linearGradient id="rim"><stop stop-color="#328881"/><stop offset=".5" stop-color="#87ffe0"/><stop offset="1" stop-color="#38ada1"/></linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c3fff1"/><stop offset=".6" stop-color="#63e2c7"/><stop offset="1" stop-color="#1b958c"/></linearGradient>
+    <pattern id="grid" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 0 36 18M36 0 0 18" stroke="#83ffdf" stroke-opacity=".21" stroke-width=".65"/></pattern>
+    <path id="tile" d="M121 154Q110 148 121 142L270 67Q280 62 290 67L439 142Q450 148 439 154L290 229Q280 234 270 229Z"/>
+    <g id="level">
+      <path d="M116 148v11q0 3 5 6l149 75q10 5 20 0l149-75q5-3 5-6v-11" fill="url(#side)" stroke="#52baae"/>
+      <use href="#tile" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.6"/>
+      <use href="#tile" fill="url(#grid)"/>
+      <path d="M143 169l16 8m4 2 6 3" stroke="#a7efda" stroke-width="2" stroke-linecap="round"/>
+      <path d="m398 181 19-10" stroke="#9bf9db" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="port"><circle r="5" fill="#112e36" stroke="#54e3cd"/><circle r="2" fill="#acffe6"/></g>
+  </defs>
+  <g stroke="#63ddcb" stroke-width="1" opacity=".65">
+    <path stroke-dasharray="3 6" d="m280 42 212 106-212 106L68 148ZM280 124l212 106-212 106L68 230Z"/>
+    <path d="M68 148v82m424-82v82M21 124l47 24M539 124l-47 24M21 254l47-24m424 0 47 24M280 42V13M187 91l-69-35H53m320 35 69-35h65M151 273l-84 43H29m380-43 84 43h38"/>
+  </g>
+  <g><use href="#port" x="68" y="148"/><use href="#port" x="492" y="148"/><use href="#port" x="492" y="230"/><use href="#port" x="68" y="230"/><use href="#port" x="53" y="56"/><use href="#port" x="507" y="56"/><use href="#port" x="280" y="336"/></g>
+  <use href="#level" y="76" opacity=".62"/><use href="#level" y="38" opacity=".8"/><use href="#level"/>
+  <ellipse cx="280" cy="146" rx="109" ry="54" stroke="#5ddcc6" opacity=".7"/>
+  <ellipse cx="280" cy="146" rx="96" ry="47" stroke="#83edcf" opacity=".7" stroke-dasharray="4 6"/>
+  <ellipse cx="280" cy="149" rx="69" ry="34" fill="#14454b" opacity=".75"/>
+  <path d="M280 36q24 20 64 23v42q0 49-64 82-64-33-64-82V59q40-3 64-23Z" fill="#127670" stroke="#88eed5" stroke-width="1.2"/>
+  <path d="M280 27q24 20 64 23v42q0 49-64 82-64-33-64-82V50q40-3 64-23Z" fill="url(#shield)" stroke="#acffe6" stroke-width="2"/>
+  <path d="M280 43q18 14 51 18v30q0 42-51 68-51-26-51-68V61q33-4 51-18Z" stroke="#106561" stroke-opacity=".55"/>
+  <path d="m253 98 18 18 36-39" stroke="#143f44" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

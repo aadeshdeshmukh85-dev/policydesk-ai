@@ -1,0 +1,47 @@
+name: ClearGate verification
+"on": [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  workspace:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python run.py --test
+  integrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: ci_disposable
+          POSTGRES_DB: cleargate
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cleargate"
+          --health-interval 5s --health-timeout 4s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-extras.txt ruff playwright
+      - run: ruff check app run.py tests integration tools
+      - run: python -m pytest -q integration
+        env:
+          CG_TEST_PG: postgresql://postgres:ci_disposable@localhost:5432/cleargate
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/browser_smoke.py
+

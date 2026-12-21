@@ -1,0 +1,10 @@
+[
+  {"id":"PPL-01","title":"Leave & holidays","file":"leave.md","roles":["employee","hr","finance","security"],"version":"3.1"},
+  {"id":"OPS-02","title":"Flexible work","file":"work.md","roles":["employee","hr","finance","security"],"version":"2.0"},
+  {"id":"FIN-03","title":"Travel & expenses","file":"expenses.md","roles":["employee","hr","finance","security"],"version":"4.2"},
+  {"id":"ITS-04","title":"IT help desk","file":"it.md","roles":["employee","hr","finance","security"],"version":"1.6"},
+  {"id":"SEC-05","title":"Data handling","file":"data.md","roles":["employee","hr","finance","security"],"version":"2.3"},
+  {"id":"HR-06","title":"Compensation review","file":"hr.md","roles":["hr"],"version":"1.2"},
+  {"id":"FIN-07","title":"Finance review manual","file":"finance.md","roles":["finance"],"version":"1.3"},
+  {"id":"SOC-08","title":"Incident response playbook","file":"incident.md","roles":["security"],"version":"3.0"}
+]

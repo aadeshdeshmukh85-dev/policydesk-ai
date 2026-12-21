@@ -1,0 +1,24 @@
+services:
+  app:
+    depends_on:
+      vectors:
+        condition: service_healthy
+    environment:
+      CG_POSTGRES: "host=vectors port=5432 dbname=cleargate user=cleargate"
+      PGPASSWORD: "${CG_DB_PASSWORD:?Set CG_DB_PASSWORD in .env}"
+  vectors:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: cleargate
+      POSTGRES_USER: cleargate
+      POSTGRES_PASSWORD: "${CG_DB_PASSWORD:?Set CG_DB_PASSWORD in .env}"
+    volumes:
+      - vector_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U cleargate -d cleargate"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+volumes:
+  vector_data:
+
